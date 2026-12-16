@@ -1,75 +1,62 @@
 ﻿# <img src='/src/icon.png' height='30px'> Verify
 
-[![Discussions](https://img.shields.io/badge/Verify-Discussions-yellow?svg=true&label=)](https://github.com/orgs/VerifyTests/discussions)
-[![Build status](https://github.com/VerifyTests/Verify/actions/workflows/build.yml/badge.svg)](https://github.com/VerifyTests/Verify/actions/workflows/build.yml)
-[![NuGet Status](https://img.shields.io/nuget/v/Verify.NUnit.svg?label=Verify.NUnit)](https://www.nuget.org/packages/Verify.NUnit/)
-[![NuGet Status](https://img.shields.io/nuget/v/Verify.XunitV3.svg?label=Verify.XunitV3)](https://www.nuget.org/packages/Verify.XunitV3/)
-[![NuGet Status](https://img.shields.io/nuget/v/Verify.Fixie.svg?label=Verify.Fixie)](https://www.nuget.org/packages/Verify.Fixie/)
-[![NuGet Status](https://img.shields.io/nuget/v/Verify.Expecto.svg?label=Verify.Expecto)](https://www.nuget.org/packages/Verify.Expecto/)
-[![NuGet Status](https://img.shields.io/nuget/v/Verify.MSTest.svg?label=Verify.MSTest)](https://www.nuget.org/packages/Verify.MSTest/)
-[![NuGet Status](https://img.shields.io/nuget/v/Verify.TUnit.svg?label=Verify.TUnit)](https://www.nuget.org/packages/Verify.TUnit/)
-[![NuGet Status](https://img.shields.io/nuget/v/Verify.ClipboardAccept.svg?label=Verify.ClipboardAccept)](https://www.nuget.org/packages/Verify.ClipboardAccept/)
-
 include: intro
 
-> [!IMPORTANT]
-> **Open Source Maintenance Fee.** Every version released after 1 September 2026 is covered by a maintenance fee for organizations that generate revenue, and for government agencies. The source code remains open and free. [Details below](#open-source-maintenance-fee).
 
-**See [Milestones](../../milestones?state=closed) for release notes.**
+## Installing this fork
+
+This fork is not published to nuget.org. GitHub Actions builds and tests every push to `main`, attaches the packages to a [GitHub Release](https://github.com/NanashiTheNameless/VerifyTests-Verify/releases), and updates a package feed hosted on GitHub Pages. The package IDs are the same as upstream, so it is a drop-in replacement.
+
+Each build is versioned `<upstream version>.<build number>`, for example `33.9.1.42`. It sorts above the official version it was built from, is not a prerelease, and never collides with an official version.
 
 
-## Open Source Maintenance Fee
+### 1. Add the feed
 
-This project participates in the [Open Source Maintenance Fee](https://opensourcemaintenancefee.org). The source code stays freely available under the terms of the [license](license.txt). The fee covers the use of the official binary releases, the packages published to NuGet, by organizations that generate revenue from them. Every version released after 1 September 2026 is covered; versions released on or before that date are not.
-
-The fee is paid by [sponsoring VerifyTests](https://github.com/sponsors/VerifyTests) at the tier matching the size of the organization, either monthly or for a year up front:
-
-| Organization size | Monthly (USD) | Yearly (USD) |
-|---|---|---|
-| Fewer than 40 employees | [$5/month](https://github.com/sponsors/VerifyTests/sponsorships?tier_id=645063) | [$60/year](https://github.com/sponsors/VerifyTests/sponsorships?tier_id=689027) |
-| 40 to 200 employees | [$20/month](https://github.com/sponsors/VerifyTests/sponsorships?tier_id=645064) | [$240/year](https://github.com/sponsors/VerifyTests/sponsorships?tier_id=689028) |
-| 200 to 1000 employees | [$30/month](https://github.com/sponsors/VerifyTests/sponsorships?tier_id=645065) | [$360/year](https://github.com/sponsors/VerifyTests/sponsorships?tier_id=689029) |
-| More than 1000 employees | [$100/month](https://github.com/sponsors/VerifyTests/sponsorships?tier_id=651172) | [$1,200/year](https://github.com/sponsors/VerifyTests/sponsorships?tier_id=689030) |
-
-From v33, sponsorship is verified at build time by [SponsorCheck](https://github.com/SimonCropp/SponsorCheck). **Nothing phones home: the check runs inside the build, adds no runtime dependency to the packages, and issues no license keys.** A sponsoring organization declares its account once, in a `Directory.Build.props` at the root of the repository, and that covers every project and every Verify package:
+Add a `nuget.config` next to the solution, or merge this into an existing one. Package source mapping makes the Verify packages come only from the fork's feed, and everything else, including third-party Verify plugins, from nuget.org:
 
 ```xml
-<PropertyGroup>
-  <Verify_GitHubSponsorAccount>your-github-account</Verify_GitHubSponsorAccount>
-</PropertyGroup>
+<?xml version="1.0" encoding="utf-8"?>
+<configuration>
+  <packageSources>
+    <add key="nuget.org" value="https://api.nuget.org/v3/index.json" />
+    <add key="verify-fork" value="https://nanashithenameless.github.io/VerifyTests-Verify/index.json" />
+  </packageSources>
+  <packageSourceMapping>
+    <packageSource key="verify-fork">
+      <package pattern="Verify" />
+      <package pattern="Verify.ClipboardAccept" />
+      <package pattern="Verify.ExceptionParsing" />
+      <package pattern="Verify.Expecto" />
+      <package pattern="Verify.Fixie" />
+      <package pattern="Verify.MSTest" />
+      <package pattern="Verify.NUnit" />
+      <package pattern="Verify.TUnit" />
+      <package pattern="Verify.XunitV3" />
+    </packageSource>
+    <packageSource key="nuget.org">
+      <package pattern="*" />
+    </packageSource>
+  </packageSourceMapping>
+</configuration>
 ```
 
-Each Verify version bundles the sponsor list as it stood when that version was packed, so a sponsorship that began later also needs `<Verify_SponsorshipStart>yyyy-MM-dd</Verify_SponsorshipStart>` until the next upgrade. A sponsorship made private on GitHub is never bundled, so it also needs `<Verify_SponsorshipPrivateUntil>yyyy-MM</Verify_SponsorshipPrivateUntil>`, set at most 12 months out and renewed when it lapses.
 
-Who the fee applies to, paying by invoice, and the other declarations (exemptions, private arrangements, opting out) are covered in [Open Source Maintenance Fee](/docs/maintenance-fee.md). The [SponsorCheck setup wizard for Verify](https://simoncropp.github.io/SponsorCheck/package/Verify) generates the exact snippet for any of them.
+### 2. Use a fork version
 
+Float on the upstream version to always get the newest fork build of it:
 
-## Supporters
+```xml
+<PackageReference Include="Verify.XunitV3" Version="33.9.*" />
+```
 
-include: supporters
+Or pin a specific build, for example `Version="33.9.1.42"`.
 
+The feed supports restore only: the Visual Studio package browser cannot search it, but `dotnet restore`, `dotnet add package` with a version, and builds all work. The packages can also be downloaded by hand from the releases page.
 
 ## Requirements
 
  * Supported runtimes: net462, net472, net48, net481, net6, net8, net9, and net10.
  * Supported SDK: 9.0.301 and up
-
-
-## Getting started wizard
-
-Get customized instructions for the specific combination of Operating System, IDE, Test Framework, and Build Server.
-
-[Start wizard](https://verifytests.github.io/Wizard/).
-
-
-## NuGet
-
-* https://nuget.org/packages/Verify.NUnit/
-* https://nuget.org/packages/Verify.XunitV3/
-* https://nuget.org/packages/Verify.Fixie/
-* https://nuget.org/packages/Verify.Expecto/
-* https://nuget.org/packages/Verify.MSTest/
-* https://nuget.org/packages/Verify.TUnit/
 
 
 ## Snapshot management
@@ -406,61 +393,9 @@ To opt out of this feature, include the following in the project file:
 ```
 
 
-## Media
-
-
-### Blogs
-
-* [Verify.Cli - Snapshot testing without tests - David Gardiner (21 Jul 2025)](https://david.gardiner.net.au/2025/07/verify-cli)
-* [Snapshot testing .NET code with Verify - David Gardiner (21 Jul 2025)](https://david.gardiner.net.au/2025/07/verify)
-* [Library: Verify - Snapshot Testing - Simplify Complex Object Testing (2 Jan 2025)](https://vukvuk.com/posts/library-verify-and-snapshot-testing)
-* [Snapshot Testing in .NET with Verify - Khalid Abuhakmeh (12 Jul 2024)](https://blog.jetbrains.com/dotnet/2024/07/11/snapshot-testing-in-net-with-verify/)
-* [Snapshot testing in C# with Verify - Tim Deschryver (21 Feb 2024)](https://timdeschryver.dev/bits/snapshot-testing-in-c-with-verify)
-* [Snapshot Testing in C# - William Rees (13 Feb 2024)](https://wil-rees.medium.com/snapshot-testing-with-verify-xunit-f1ae5127b800)
-* [I want to do a snapshot test with C# (26 Dec 2023)](https://zzzkan.me/blog/verify-tests/)
-* [I REGRET Not Telling Dave Farley THIS about Approval Testing - Emily Bache (27 Sep 2023)](https://www.youtube.com/watch?v=jOuqE_o9rmg)
-* [Today's random F# code: Using Verify to prevent breaking changes in stored data - Urs Enzler (31 Mar 2023)](https://www.planetgeek.ch/2023/03/31/todays-random-f-code-using-verify-to-prevent-breaking-changes-in-stored-data/)
-* [Compare object values in xUnit C# with Verify - Pierre Belin (18 Nov 2022)](https://pierrebelin.medium.com/compare-object-values-in-xunit-c-with-verify-215d02b4ed39/)
-* [Unit testing assertions are now easier than ever with Verify Snapshot tool - Rana Krishnrajsinh (5 Nov 2022)](https://www.youtube.com/watch?v=T1ZPGi_dHFM)
-* [The easiest way to Unit Test with Verify in C# - Tomasz Juszczak (6 Sep 2022)](https://prographers.com/blog/the-easiest-way-to-unit-test-with-verify-in-c)
-* [Snapshot testing Verify.MongoDB: David Gardiner (31 Mar 2022)](https://david.gardiner.net.au/2022/03/verify-mongodb.html)
-* [Testing an incremental generator with snapshot testing (14 Dec 2021)](https://andrewlock.net/creating-a-source-generator-part-2-testing-an-incremental-generator-with-snapshot-testing/)
-* [5 helpful Nuget package for Unit Testing in .NET (16 Oct 2021)](https://medium.com/@niteshsinghal85/5-helpful-nuget-package-for-unit-testing-in-net-87c2e087c6d)
-* [Snapshot Testing with Verify: Carl Franklin's Blazor Train (3 Apr 2020)](https://rowell.heria.uk/blog/2020/11/23/verify-snapshot-testing-for-c)
-* [Verify: Snapshot Testing for C# (23 Nov 2020)](https://rowell.heria.uk/blog/2020/11/23/verify-snapshot-testing-for-c)
-
-
-### Podcasts
-
-* [Accessibilité, Azure Storage Action, Golden Master et Agentic AI (15 Jan 2025)](https://devdevdev.net/tr01-2025-accessibilite-azure-storage-action-golden-master-et-agentic-ai/)
-* [Adventures in .NET: Mastering Dotnet Testing: Using Verify to Minimize Assertions (2 Jul 2024)](https://topenddevs.com/podcasts/adventures-in-net/episodes/mastering-dotnet-testing-using-verify-to-minimize-assertions-net-192)
-* [Unhandled Exception podcast: Snapshot Testing (26 Nov 2021)](https://unhandledexceptionpodcast.com/posts/0029-snapshottesting/)
-* [Snapshot Testing with Verify - Dan Clarke (10 Dec 2021)](https://www.danclarke.com/snapshot-testing-with-verify)
-
-
-### Videos
-
-* [Testing complex data with Verify - Lars Furu Kjelsaas (9 Jul 2025)](https://www.youtube.com/watch?v=plBmSjs8_bY)
-* [The Only Type of Testing U Need - Nick Chapsas (12 Nov 2024)](https://www.youtube.com/watch?v=JG4zt9CnIl4)
-* [Introduction to Snapshot testing and using Verify.Xunit - Betatalks (11 Oct 2023)](https://www.youtube.com/watch?v=RVmz3FZFIBU)
-* [The Way to Test Legacy Code in C# - Gui Ferreira (19 Sep 2023)](https://www.youtube.com/watch?v=UC-AUnuTh0I)
-* [Snapshot Testing in .NET with Verify - Dan Clarke (21 Jul 2022)](https://www.youtube.com/watch?v=wA7oJDyvn4c&t=1s)
-* [Testing C# code reliably by freezing it in time - Nick Chapsas (1 Aug 2022)](https://www.youtube.com/watch?v=Q1_YkcPwpqY)
-* [5 open source .NET projects that deserve more attention (9 Sep 2021)](https://www.youtube.com/watch?v=mwHWPoKEmyY&t=515s)
-* [OSS Power-Ups: Verify (14 Jul 2021)](https://www.youtube.com/watch?v=ZD5-51iCmU0)
-* [Verify Xunit Intro (26 Apr 2020)](https://www.youtube.com/watch?v=uGVogEltSkY)
-
-
 ## Plugins
 
 include: plugin-list
-
-
-## TestMu AI
-
-Browser testing via
-
-[![TestMu](https://raw.githubusercontent.com/VerifyTests/Verify/main/docs/TestMu.png)](https://www.testmuai.com/?utm_medium=sponsor&utm_source=verify)
 
 
 ## More Documentation

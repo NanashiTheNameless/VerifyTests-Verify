@@ -1,11 +1,3 @@
-[Documentation](https://github.com/VerifyTests/Verify)
+[Documentation](https://github.com/NanashiTheNameless/VerifyTests-Verify)
 
 include: intro
-
-**See [Milestones](https://github.com/VerifyTests/Verify/milestones?state=closed) for release notes.**
-
-
-## Supporters
-
-
-include: supporters

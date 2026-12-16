@@ -2,11 +2,9 @@ name: on-push-do-docs
 
 on:
   push:
-    # Branches only: a tag push has no branch to commit regenerated docs to. Dependabot branches
-    # are skipped since their bumps do not change docs, and a docs commit would restart the PR build.
+    # Branches only: a tag push has no branch to commit regenerated docs to.
     branches:
       - '**'
-      - '!dependabot/**'
 
 # Serialize per branch, so two quick pushes do not race each other's docs commit.
 concurrency:

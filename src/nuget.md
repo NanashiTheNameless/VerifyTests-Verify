@@ -5,7 +5,7 @@ Source File: /src/nuget.source.md
 To change this file edit the source file and then run MarkdownSnippets.
 -->
 
-[Documentation](https://github.com/VerifyTests/Verify)
+[Documentation](https://github.com/NanashiTheNameless/VerifyTests-Verify)
 
 Verify is a snapshot tool that simplifies the assertion of complex data models and documents.<!-- include: intro. path: /docs/mdsource/intro.include.md -->
 
@@ -13,32 +13,3 @@ Verify is called on the test result during the assertion phase. It serializes th
 matches the test name. On the next test execution, the result is again serialized and compared to the existing file. The
 test will fail if the two snapshots do not match: either the change is unexpected, or the reference snapshot needs to be
 updated to the new result.<!-- endInclude -->
-
-**See [Milestones](https://github.com/VerifyTests/Verify/milestones?state=closed) for release notes.**
-
-
-## Supporters
-
-
-<!-- include: supporters. path: /docs/mdsource/supporters.include.md -->
-### Entity Framework Extensions
-
-[Entity Framework Extensions](https://entityframework-extensions.net/?utm_source=simoncropp&utm_medium=Verify) is a major sponsor and is proud to contribute to the development this project.
-
-[![Entity Framework Extensions](https://raw.githubusercontent.com/VerifyTests/Verify/main/docs/zzz.png)](https://entityframework-extensions.net/?utm_source=simoncropp&utm_medium=Verify)
-
-### Developed using JetBrains IDEs
-
-[![JetBrains logo.](https://raw.githubusercontent.com/VerifyTests/Verify/main/docs/jetbrains.png)](https://jb.gg/OpenSourceSupport)
-
-### Duende Software
-
-Authentication and authorization via
-
-[![Duende Software](https://raw.githubusercontent.com/VerifyTests/Verify/main/docs/duende.png)](https://duendesoftware.com/?utm_medium=sponsor&utm_source=verify)
-
-### TestMu AI
-
-Browser testing via
-
-[![TestMu](https://raw.githubusercontent.com/VerifyTests/Verify/main/docs/TestMu.png)](https://www.testmuai.com/?utm_medium=sponsor&utm_source=verify)<!-- endInclude -->
